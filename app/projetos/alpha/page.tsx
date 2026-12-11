@@ -12,6 +12,109 @@ interface FuncionalidadeGestao {
   icone: React.ReactNode;
 }
 
+type CicloCobranca = "anual" | "semestral" | "mensal";
+
+interface PlanoPreco {
+  id: string;
+  porteEmpresa: string;
+  destaque?: boolean;
+  mensal: {
+    valorMes: string;
+  };
+  semestral: {
+    valorMes: string;
+    valorOriginalMes: string;
+    valorTotal: string;
+    descontoBadge: string;
+  };
+  anual: {
+    valorMes: string;
+    valorOriginalMes: string;
+    valorTotal: string;
+    descontoBadge: string;
+  };
+}
+
+const PLANOS_PRECO: PlanoPreco[] = [
+  {
+    id: "mei-autonomo",
+    porteEmpresa: "1 Usuário • MEI e Autônomos",
+    mensal: {
+      valorMes: "79,90",
+    },
+    semestral: {
+      valorMes: "67,92",
+      valorOriginalMes: "79,90",
+      valorTotal: "407,52",
+      descontoBadge: "15% OFF",
+    },
+    anual: {
+      valorMes: "55,93",
+      valorOriginalMes: "79,90",
+      valorTotal: "671,16",
+      descontoBadge: "30% OFF",
+    },
+  },
+  {
+    id: "pequena-empresa",
+    porteEmpresa: "Até 3 Usuários • Pequena Empresa",
+    mensal: {
+      valorMes: "119,90",
+    },
+    semestral: {
+      valorMes: "101,92",
+      valorOriginalMes: "119,90",
+      valorTotal: "611,52",
+      descontoBadge: "15% OFF",
+    },
+    anual: {
+      valorMes: "83,93",
+      valorOriginalMes: "119,90",
+      valorTotal: "1.007,16",
+      descontoBadge: "30% OFF",
+    },
+  },
+  {
+    id: "expansao",
+    porteEmpresa: "Até 8 Usuários • Empresa em Expansão",
+    destaque: true,
+    mensal: {
+      valorMes: "189,90",
+    },
+    semestral: {
+      valorMes: "161,41",
+      valorOriginalMes: "189,90",
+      valorTotal: "968,46",
+      descontoBadge: "15% OFF",
+    },
+    anual: {
+      valorMes: "132,93",
+      valorOriginalMes: "189,90",
+      valorTotal: "1.595,16",
+      descontoBadge: "30% OFF",
+    },
+  },
+  {
+    id: "multi-empresa",
+    porteEmpresa: "Até 20 Usuários • Multi-Empresa",
+    mensal: {
+      valorMes: "299,90",
+    },
+    semestral: {
+      valorMes: "254,91",
+      valorOriginalMes: "299,90",
+      valorTotal: "1.529,46",
+      descontoBadge: "15% OFF",
+    },
+    anual: {
+      valorMes: "209,93",
+      valorOriginalMes: "299,90",
+      valorTotal: "2.519,16",
+      descontoBadge: "30% OFF",
+    },
+  },
+];
+
 const FUNCIONALIDADES: FuncionalidadeGestao[] = [
   {
     id: "visao-financeira",
@@ -177,9 +280,23 @@ const FUNCIONALIDADES: FuncionalidadeGestao[] = [
 export default function AlphaPage() {
   const [funcionalidadeAtiva, setFuncionalidadeAtiva] =
     useState<FuncionalidadeGestao | null>(null);
+  const [cicloSelecionado, setCicloSelecionado] =
+    useState<CicloCobranca>("anual");
 
   const whatsappUrl =
     "https://wa.me/5541995948068?text=Ol%C3%A1,%20tenho%20interesse%20no%20ALPHA%20GEST%C3%83O%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20acesso%20antecipado.";
+
+  const gerarWhatsappPlano = (plano: PlanoPreco) => {
+    const labelCiclo =
+      cicloSelecionado === "anual"
+        ? `Anual (R$ ${plano.anual.valorMes}/mês)`
+        : cicloSelecionado === "semestral"
+        ? `Semestral (R$ ${plano.semestral.valorMes}/mês)`
+        : `Mensal (R$ ${plano.mensal.valorMes}/mês)`;
+
+    const mensagem = `Olá, tenho interesse no ALPHA GESTÃO no plano ${plano.porteEmpresa} - Ciclo ${labelCiclo} (Acesso Antecipado).`;
+    return `https://wa.me/5541995948068?text=${encodeURIComponent(mensagem)}`;
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0f1e] text-white p-6 md:p-10">
@@ -313,6 +430,196 @@ export default function AlphaPage() {
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* Seção 4: Tabela de Preços Comparativa */}
+      <section className="max-w-6xl mx-auto mt-24" id="precos">
+        <div className="text-center mb-10">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#FFD700]">
+            Condição Especial • Acesso Antecipado
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#FFD700] mt-2 mb-3">
+            PREÇOS
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Escolha o plano ideal para o tamanho da sua equipe. Todos os planos
+            incluem acesso completo aos módulos financeiros, estoque,
+            relatórios e suporte prioritário na implantação.
+          </p>
+        </div>
+
+        {/* Seletor de Ciclo (Anual / Semestral / Mensal) */}
+        <div className="flex justify-center mb-14">
+          <div className="inline-grid grid-cols-3 bg-[#11182d] border border-[#FFD700]/30 rounded-xl overflow-hidden shadow-lg w-full max-w-xl">
+            <button
+              type="button"
+              onClick={() => setCicloSelecionado("anual")}
+              className={`py-3.5 px-3 text-center transition-all cursor-pointer ${
+                cicloSelecionado === "anual"
+                  ? "bg-[#FFD700] text-[#0a0f1e] font-bold"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <span className="block text-xs md:text-sm font-bold uppercase tracking-wider">
+                ANUAL
+              </span>
+              <span
+                className={`block text-[10px] md:text-xs mt-0.5 ${
+                  cicloSelecionado === "anual"
+                    ? "text-[#0a0f1e]/90 font-semibold"
+                    : "text-[#FFD700]"
+                }`}
+              >
+                30% DE DESCONTO
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCicloSelecionado("semestral")}
+              className={`py-3.5 px-3 text-center border-x border-[#FFD700]/20 transition-all cursor-pointer ${
+                cicloSelecionado === "semestral"
+                  ? "bg-[#FFD700] text-[#0a0f1e] font-bold"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <span className="block text-xs md:text-sm font-bold uppercase tracking-wider">
+                SEMESTRAL
+              </span>
+              <span
+                className={`block text-[10px] md:text-xs mt-0.5 ${
+                  cicloSelecionado === "semestral"
+                    ? "text-[#0a0f1e]/90 font-semibold"
+                    : "text-[#FFD700]"
+                }`}
+              >
+                15% DE DESCONTO
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCicloSelecionado("mensal")}
+              className={`py-3.5 px-3 flex flex-col items-center justify-center transition-all cursor-pointer ${
+                cicloSelecionado === "mensal"
+                  ? "bg-[#FFD700] text-[#0a0f1e] font-bold"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <span className="block text-xs md:text-sm font-bold uppercase tracking-wider">
+                MENSAL
+              </span>
+              <span
+                className={`block text-[10px] md:text-xs mt-0.5 ${
+                  cicloSelecionado === "mensal"
+                    ? "text-[#0a0f1e]/80 font-semibold"
+                    : "text-gray-400"
+                }`}
+              >
+                SEM FIDELIDADE
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Grade de 4 Planos */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {PLANOS_PRECO.map((plano) => {
+            const dadosCiclo =
+              cicloSelecionado === "anual"
+                ? plano.anual
+                : cicloSelecionado === "semestral"
+                ? plano.semestral
+                : null;
+
+            const valorAtual =
+              cicloSelecionado === "anual"
+                ? plano.anual.valorMes
+                : cicloSelecionado === "semestral"
+                ? plano.semestral.valorMes
+                : plano.mensal.valorMes;
+
+            return (
+              <div
+                key={plano.id}
+                className={`relative bg-[#11182d] rounded-2xl p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-1 shadow-xl ${
+                  plano.destaque
+                    ? "border-2 border-[#FFD700] lg:scale-105 z-10"
+                    : "border border-[#FFD700]/25 hover:border-[#FFD700]"
+                }`}
+              >
+                {/* Faixa de Desconto no Canto Superior Direito (nos ciclos Anual e Semestral) */}
+                {dadosCiclo && (
+                  <div className="absolute -top-3 right-4 bg-[#FFD700] text-[#0a0f1e] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-md shadow-md">
+                    {dadosCiclo.descontoBadge}
+                  </div>
+                )}
+
+                {plano.destaque && (
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FFD700] mb-1">
+                    Mais Escolhido
+                  </span>
+                )}
+
+                <div>
+                  <h3 className="text-base font-semibold text-gray-200 mt-2 mb-5">
+                    {plano.porteEmpresa}
+                  </h3>
+
+                  {/* Preço Principal */}
+                  <div className="flex items-baseline justify-center gap-1 text-white">
+                    <span className="text-base text-gray-400">R$</span>
+                    <span className="text-4xl font-extrabold text-[#FFD700]">
+                      {valorAtual}
+                    </span>
+                    <span className="text-sm text-gray-400">/mês</span>
+                  </div>
+
+                  {/* Preço Riscado + Valor Total (nos ciclos Anual e Semestral) */}
+                  {dadosCiclo ? (
+                    <div className="mt-2 space-y-3">
+                      <p className="text-sm text-gray-400 line-through">
+                        R$ {dadosCiclo.valorOriginalMes}/mês
+                      </p>
+                      <p className="text-xs text-gray-300 pt-2 border-t border-[#FFD700]/15">
+                        Valor Total: R$ {dadosCiclo.valorTotal}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="mt-2 space-y-3">
+                      <p className="text-xs text-gray-400">
+                        Cobrança mensal recorrente
+                      </p>
+                      <p className="text-xs text-gray-300 pt-2 border-t border-[#FFD700]/15">
+                        Cancele quando quiser
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Botão de Ação */}
+                <div className="mt-7">
+                  <a
+                    href={gerarWhatsappPlano(plano)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`block w-full py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                      plano.destaque
+                        ? "bg-[#FFD700] text-[#0a0f1e] hover:brightness-110"
+                        : "border-2 border-[#FFD700] text-[#FFD700] hover:bg-[#FFD700] hover:text-[#0a0f1e]"
+                    }`}
+                  >
+                    {cicloSelecionado === "anual"
+                      ? "Em até 12x s/ juros no cartão"
+                      : cicloSelecionado === "semestral"
+                      ? "Em até 6x s/ juros no cartão"
+                      : "Garantir Vaga no Plano Mensal"}
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 

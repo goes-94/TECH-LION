@@ -12,6 +12,162 @@ interface FuncionalidadeLanding {
   icone: React.ReactNode;
 }
 
+type ModalidadeCobranca = "avista" | "parcelado" | "recorrencia";
+
+interface PlanoProjeto {
+  id: string;
+  nomeEscopo: string;
+  subtitulo: string;
+  destaque?: boolean;
+  avista: {
+    valorDestaque: string;
+    valorOriginal: string;
+    observacao: string;
+    badge: string;
+  };
+  parcelado: {
+    valorDestaque: string;
+    valorOriginal: string;
+    observacao: string;
+    badge: string;
+  };
+  recorrencia: {
+    valorDestaque: string;
+    valorOriginal: string;
+    observacao: string;
+    badge: string;
+  };
+}
+
+interface ComparativoItem {
+  aspecto: string;
+  generico: string;
+  especializado: string;
+}
+
+const COMPARATIVO_SITES: ComparativoItem[] = [
+  {
+    aspecto: "Foco da estrutura",
+    generico: "Layout pronto com textos genéricos apenas para 'ter algo no ar'",
+    especializado:
+      "Seções pensadas para guiar o visitante até o WhatsApp ou orçamento",
+  },
+  {
+    aspecto: "Adaptação ao negócio",
+    generico: "Adaptação superficial de cores e logo em cima de modelo padrão",
+    especializado:
+      "Linguagem, oferta e jornada alinhadas ao público e ao nicho da empresa",
+  },
+  {
+    aspecto: "Experiência no celular",
+    generico: "Pode quebrar espaçamentos, botões ou imagens em telas menores",
+    especializado:
+      "Pensado para leitura rápida no celular e clique fácil no atendimento",
+  },
+  {
+    aspecto: "Performance e publicação",
+    generico: "Risco de imagens pesadas, links soltos ou configuração incompleta",
+    especializado:
+      "Carregamento leve, SSL ativo, domínio configurado e entrega acompanhada",
+  },
+];
+
+const PLANOS_PROJETO: PlanoProjeto[] = [
+  {
+    id: "lp-essencial",
+    nomeEscopo: "Landing Page Essencial • 1 Página",
+    subtitulo: "Porta de entrada rápida para bio do Instagram e WhatsApp",
+    avista: {
+      valorDestaque: "486,00",
+      valorOriginal: "540,00",
+      observacao: "Pagamento único à vista • 10% OFF",
+      badge: "10% OFF",
+    },
+    parcelado: {
+      valorDestaque: "45,00",
+      valorOriginal: "540,00",
+      observacao: "12x sem juros (ou 6x de R$ 90,00)",
+      badge: "12X S/ JUROS",
+    },
+    recorrencia: {
+      valorDestaque: "79,00",
+      valorOriginal: "540,00",
+      observacao: "Projeto R$ 540 + R$ 79/mês (ajustes e suporte)",
+      badge: "COM SUPORTE",
+    },
+  },
+  {
+    id: "lp-conversao",
+    nomeEscopo: "Landing Page Conversão • Tráfego Pago",
+    subtitulo: "Estrutura focada em capturar leads, cliques e clientes",
+    destaque: true,
+    avista: {
+      valorDestaque: "801,00",
+      valorOriginal: "890,00",
+      observacao: "Pagamento único à vista • 10% OFF",
+      badge: "10% OFF",
+    },
+    parcelado: {
+      valorDestaque: "74,17",
+      valorOriginal: "890,00",
+      observacao: "12x sem juros (ou 6x de R$ 148,33)",
+      badge: "12X S/ JUROS",
+    },
+    recorrencia: {
+      valorDestaque: "99,00",
+      valorOriginal: "890,00",
+      observacao: "Projeto R$ 890 + R$ 99/mês (otimizações e suporte)",
+      badge: "COM SUPORTE",
+    },
+  },
+  {
+    id: "site-institucional",
+    nomeEscopo: "Site Institucional • Até 5 Páginas",
+    subtitulo: "Presença completa com Home, Sobre, Serviços e Contato",
+    avista: {
+      valorDestaque: "1.341,00",
+      valorOriginal: "1.490,00",
+      observacao: "Pagamento único à vista • 10% OFF",
+      badge: "10% OFF",
+    },
+    parcelado: {
+      valorDestaque: "124,17",
+      valorOriginal: "1.490,00",
+      observacao: "12x sem juros (ou 6x de R$ 248,33)",
+      badge: "12X S/ JUROS",
+    },
+    recorrencia: {
+      valorDestaque: "129,00",
+      valorOriginal: "1.490,00",
+      observacao: "Projeto R$ 1.490 + R$ 129/mês (manutenção e alterações)",
+      badge: "COM SUPORTE",
+    },
+  },
+  {
+    id: "site-sob-medida",
+    nomeEscopo: "Projeto Sob Medida • Catálogo / Especial",
+    subtitulo: "Seções personalizadas, catálogo amplo e demandas específicas",
+    avista: {
+      valorDestaque: "2.061,00",
+      valorOriginal: "2.290,00",
+      observacao: "Pagamento único à vista • 10% OFF",
+      badge: "10% OFF",
+    },
+    parcelado: {
+      valorDestaque: "190,83",
+      valorOriginal: "2.290,00",
+      observacao: "12x sem juros (ou 6x de R$ 381,67)",
+      badge: "12X S/ JUROS",
+    },
+    recorrencia: {
+      valorDestaque: "169,00",
+      valorOriginal: "2.290,00",
+      observacao: "Projeto R$ 2.290 + R$ 169/mês (evolução contínua e suporte)",
+      badge: "COM SUPORTE",
+    },
+  },
+];
+
 const FUNCIONALIDADES: FuncionalidadeLanding[] = [
   {
     id: "foco-conversao",
@@ -176,9 +332,23 @@ const FUNCIONALIDADES: FuncionalidadeLanding[] = [
 export default function GammaPage() {
   const [funcionalidadeAtiva, setFuncionalidadeAtiva] =
     useState<FuncionalidadeLanding | null>(null);
+  const [modalidadeSelecionada, setModalidadeSelecionada] =
+    useState<ModalidadeCobranca>("avista");
 
   const whatsappUrl =
     "https://wa.me/5541995948068?text=Ol%C3%A1,%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Landing%20Page%20%2F%20Site%20Profissional%20com%20a%20TechLion.";
+
+  const gerarWhatsappPlano = (plano: PlanoProjeto) => {
+    const detalhe =
+      modalidadeSelecionada === "avista"
+        ? `À vista (R$ ${plano.avista.valorDestaque})`
+        : modalidadeSelecionada === "parcelado"
+        ? `Parcelado 12x (R$ ${plano.parcelado.valorDestaque}/mês)`
+        : `Com suporte mensal (${plano.recorrencia.observacao})`;
+
+    const mensagem = `Olá, gostaria de solicitar o projeto ${plano.nomeEscopo} - ${detalhe}.`;
+    return `https://wa.me/5541995948068?text=${encodeURIComponent(mensagem)}`;
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0f1e] text-white p-6 md:p-10">
@@ -307,6 +477,240 @@ export default function GammaPage() {
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* Seção 3.5: Comparativo — Página Genérica vs. Entrega Especializada */}
+      <section className="max-w-6xl mx-auto mt-20 bg-[#11182d] border border-[#FFD700]/25 rounded-2xl p-6 md:p-10">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#FFD700]">
+            Por que a aparência sozinha não conta a história toda
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mt-2 mb-3">
+            Página Genérica vs. Projeto Especializado
+          </h2>
+          <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+            Na tela, dois sites podem parecer parecidos à primeira vista, mas o
+            que acontece quando o cliente clica, lê e tenta falar com a sua
+            empresa define se o investimento vira venda ou fica só na aparência.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-[#FFD700]/25 text-xs uppercase tracking-wider">
+                <th className="py-3.5 px-4 text-gray-300 font-bold">Ponto</th>
+                <th className="py-3.5 px-4 text-gray-400 font-semibold">
+                  Modelo Genérico / Rápido
+                </th>
+                <th className="py-3.5 px-4 text-[#FFD700] font-bold">
+                  Entrega Especializada TechLion
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#FFD700]/10 text-sm">
+              {COMPARATIVO_SITES.map((row) => (
+                <tr key={row.aspecto} className="align-top">
+                  <td className="py-4 px-4 font-semibold text-white whitespace-nowrap">
+                    {row.aspecto}
+                  </td>
+                  <td className="py-4 px-4 text-gray-400">{row.generico}</td>
+                  <td className="py-4 px-4 text-gray-200 font-medium">
+                    {row.especializado}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Seção 4: Tabela de Preços e Formas de Cobrança */}
+      <section className="max-w-6xl mx-auto mt-24" id="precos">
+        <div className="text-center mb-10">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#FFD700]">
+            Valores enxutos • Sem mensalidade obrigatória
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#FFD700] mt-2 mb-3">
+            INVESTIMENTO E COBRANÇA
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Condições pensadas para caber no caixa do negócio com clareza: à
+            vista com desconto, parcelado sem juros ou com acompanhamento
+            mensal opcional.
+          </p>
+        </div>
+
+        {/* Seletor de Modalidade (À Vista / 12x Sem Juros / Com Suporte Mensal) */}
+        <div className="flex justify-center mb-14">
+          <div className="inline-grid grid-cols-3 bg-[#11182d] border border-[#FFD700]/30 rounded-xl overflow-hidden shadow-lg w-full max-w-xl">
+            <button
+              type="button"
+              onClick={() => setModalidadeSelecionada("avista")}
+              className={`py-3.5 px-3 text-center transition-all cursor-pointer ${
+                modalidadeSelecionada === "avista"
+                  ? "bg-[#FFD700] text-[#0a0f1e] font-bold"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <span className="block text-xs md:text-sm font-bold uppercase tracking-wider">
+                À VISTA
+              </span>
+              <span
+                className={`block text-[10px] md:text-xs mt-0.5 ${
+                  modalidadeSelecionada === "avista"
+                    ? "text-[#0a0f1e]/90 font-semibold"
+                    : "text-[#FFD700]"
+                }`}
+              >
+                10% DE DESCONTO
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setModalidadeSelecionada("parcelado")}
+              className={`py-3.5 px-3 text-center border-x border-[#FFD700]/20 transition-all cursor-pointer ${
+                modalidadeSelecionada === "parcelado"
+                  ? "bg-[#FFD700] text-[#0a0f1e] font-bold"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <span className="block text-xs md:text-sm font-bold uppercase tracking-wider">
+                PARCELADO
+              </span>
+              <span
+                className={`block text-[10px] md:text-xs mt-0.5 ${
+                  modalidadeSelecionada === "parcelado"
+                    ? "text-[#0a0f1e]/90 font-semibold"
+                    : "text-[#FFD700]"
+                }`}
+              >
+                ATÉ 12X SEM JUROS
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setModalidadeSelecionada("recorrencia")}
+              className={`py-3.5 px-3 flex flex-col items-center justify-center transition-all cursor-pointer ${
+                modalidadeSelecionada === "recorrencia"
+                  ? "bg-[#FFD700] text-[#0a0f1e] font-bold"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <span className="block text-xs md:text-sm font-bold uppercase tracking-wider">
+                C/ SUPORTE
+              </span>
+              <span
+                className={`block text-[10px] md:text-xs mt-0.5 ${
+                  modalidadeSelecionada === "recorrencia"
+                    ? "text-[#0a0f1e]/80 font-semibold"
+                    : "text-gray-400"
+                }`}
+              >
+                MANUTENÇÃO MENSAL
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Grade de 4 Planos */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {PLANOS_PROJETO.map((plano) => {
+            const dados =
+              modalidadeSelecionada === "avista"
+                ? plano.avista
+                : modalidadeSelecionada === "parcelado"
+                ? plano.parcelado
+                : plano.recorrencia;
+
+            const sufixoValor =
+              modalidadeSelecionada === "parcelado" ||
+              modalidadeSelecionada === "recorrencia"
+                ? "/mês"
+                : "";
+
+            return (
+              <div
+                key={plano.id}
+                className={`relative bg-[#11182d] rounded-2xl p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-1 shadow-xl ${
+                  plano.destaque
+                    ? "border-2 border-[#FFD700] lg:scale-105 z-10"
+                    : "border border-[#FFD700]/25 hover:border-[#FFD700]"
+                }`}
+              >
+                <div className="absolute -top-3 right-4 bg-[#FFD700] text-[#0a0f1e] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-md shadow-md">
+                  {dados.badge}
+                </div>
+
+                {plano.destaque && (
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FFD700] mb-1">
+                    Mais Escolhido
+                  </span>
+                )}
+
+                <div>
+                  <h3 className="text-base font-bold text-white mt-2 mb-2">
+                    {plano.nomeEscopo}
+                  </h3>
+                  <p className="text-xs text-gray-400 mb-5 min-h-[2rem]">
+                    {plano.subtitulo}
+                  </p>
+
+                  {/* Valor Principal */}
+                  <div className="flex items-baseline justify-center gap-1 text-white">
+                    <span className="text-base text-gray-400">R$</span>
+                    <span className="text-4xl font-extrabold text-[#FFD700]">
+                      {dados.valorDestaque}
+                    </span>
+                    {sufixoValor && (
+                      <span className="text-sm text-gray-400">
+                        {sufixoValor}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Valor Base / Detalhe de Cobrança */}
+                  <div className="mt-2 space-y-3">
+                    {modalidadeSelecionada === "avista" ? (
+                      <p className="text-sm text-gray-400 line-through">
+                        De: R$ {dados.valorOriginal}
+                      </p>
+                    ) : (
+                      <p className="text-xs text-gray-400">
+                        Valor do projeto: R$ {dados.valorOriginal}
+                      </p>
+                    )}
+                    <p className="text-xs text-gray-300 pt-2 border-t border-[#FFD700]/15">
+                      {dados.observacao}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Botão de Ação */}
+                <div className="mt-7">
+                  <a
+                    href={gerarWhatsappPlano(plano)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`block w-full py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                      plano.destaque
+                        ? "bg-[#FFD700] text-[#0a0f1e] hover:brightness-110"
+                        : "border-2 border-[#FFD700] text-[#FFD700] hover:bg-[#FFD700] hover:text-[#0a0f1e]"
+                    }`}
+                  >
+                    {modalidadeSelecionada === "avista"
+                      ? "Contratar à Vista com 10% OFF"
+                      : modalidadeSelecionada === "parcelado"
+                      ? "Parcelar em até 12x sem juros"
+                      : "Solicitar Projeto + Suporte"}
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
