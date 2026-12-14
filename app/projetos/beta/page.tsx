@@ -353,7 +353,7 @@ export default function BetaPage() {
           <div className="flex flex-col gap-3 mt-4">
             <a
               className="px-6 text-center py-3 border-2 border-[#FFD700] text-[#FFD700] font-semibold hover:bg-[#FFD700] hover:text-[#0a0f1e] transition-all duration-300 ease-in-out rounded-xl"
-              href="https://pizzas-e-sabores-saas-4vkq.vercel.app/?empresa=pizzas-i-sabores"
+              href="https://www.saborestechlion.com.br/"
               target="_blank"
               rel="noreferrer"
             >
